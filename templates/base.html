@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}EWU Campus Events{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><a href="{{ url_for('events') }}" class="brand">EWU Campus Events</a><nav>
+<a href="{{ url_for('events') }}">Events</a>
+{% if session.get('user_id') %}<a href="{{ url_for('dashboard') }}">Dashboard</a>
+{% if session.get('role') == 'organizer' %}<a href="{{ url_for('create_event') }}">Submit event</a>{% endif %}
+{% if session.get('role') == 'admin' %}<a href="{{ url_for('approvals') }}">Approvals</a><a href="{{ url_for('admin_events') }}">Manage events</a><a href="{{ url_for('admin_users') }}">Users</a><a href="{{ url_for('admin_categories') }}">Categories</a><a href="{{ url_for('admin_venues') }}">Venues</a>{% endif %}
+<form method="post" action="{{ url_for('logout') }}" class="nav-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="nav-button">Logout</button></form>
+{% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a>{% endif %}</nav></header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main></body></html>

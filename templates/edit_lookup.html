@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block title %}{{ heading }}{% endblock %}{% block content %}<h1>{{ heading }}</h1><form method="post" class="panel"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>{{ field_label }}<input name="{{ field_name }}" value="{{ value }}" maxlength="80" required></label><button>Save changes</button></form>{% endblock %}
